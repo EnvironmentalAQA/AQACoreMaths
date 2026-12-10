@@ -9,6 +9,7 @@ and quick-fire. Progress is kept in localStorage under the `aqacm:` prefix.
 The preliminary material for each paper is linked on AQA's site, not copied. There is no older qualification, so no old-spec questions.
 
 ## Build
+    python tools/fetch_aqa.py                  # real papers, mark schemes, inserts, preliminary material -> official-papers/
     python tools/past.py --crops --pdfdata     # split official-papers/ into questions -> data/past.json, crops
     python build.py                            # -> site/   (--no-pdf skips the PDFs)
 
