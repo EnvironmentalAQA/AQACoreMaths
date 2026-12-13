@@ -200,7 +200,7 @@ NOTES = [
             r"If an activity is delayed by more than its float, the project is delayed by the excess."])],
       keys=[(r"Total float", r"Latest finish − earliest start − duration"), (r"Critical path", r"The longest path through the network: activities with zero float")],
       mistakes=[r"Taking the smallest, not the largest, earliest finish on the forward pass.",
-                r"Forgetting dummy activities or drawing precedence the wrong way round.",
+                r"Missing a precedence arrow or drawing precedence the wrong way round.",
                 r"Saying any delay to a non-critical activity delays the project."],
       examples=[(r"Activity F: earliest start 7, latest finish 15, duration 5 days. Find its float.",
                  [r"Float $= 15 - 7 - 5$ (M1).", r"$= 3$ days (A1).", r"So F can be delayed by up to 3 days without delaying the project (E1)."])]),

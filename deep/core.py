@@ -123,8 +123,8 @@ DEEP = [
                  "B has a float of 1 day, so 1 day of the delay is absorbed.",
                  "The project is delayed by 3 − 1 = 2 days, finishing in 12 days, and B (then E, F) becomes critical.",
              ]),
-             ("pitfalls", ["Forgetting a dummy dependency when an activity has several predecessors.", "Giving only one critical path when there are two.", "Confusing earliest start with earliest finish."]),
-             ("check", [("Why might a project manager focus resources on critical activities?", "Any delay to a critical activity delays the whole project; speeding them up (crashing) is the only way to shorten it.")]),
+             ("pitfalls", ["Missing an arrow when an activity has several immediate predecessors (check every row of the precedence table).", "Giving only one critical path when there are two.", "Confusing earliest start with earliest finish."]),
+             ("check", [("Why might a project manager focus resources on critical activities?", "Any delay to a critical activity delays the whole project; speeding them up is the only way to shorten it.")]),
          ]),
     dict(topic="normal-distribution", title="Normal distribution: picture, standardise, interpret",
          intro="Always sketch the curve and shade the region you want before calculating. It catches most errors.",
@@ -167,7 +167,7 @@ DEEP = [
              ("steps", [
                  ("Formula", "95% CI for a mean: \\(\\bar{x} \\pm 1.96 \\frac{\\sigma}{\\sqrt{n}}\\) (use s for σ if n is large)."),
                  ("Worked", "n = 50, \\(\\bar{x}\\) = 12.4, s = 3.1: standard error = 3.1/√50 = 0.438; 1.96 × 0.438 = 0.859; CI = (11.54, 13.26)."),
-                 ("Width", "Larger n gives a narrower interval (√n in the denominator). A 99% interval is wider (2.576 instead of 1.96)."),
+                 ("Width", "Larger n gives a narrower interval (√n in the denominator)."),
              ]),
              ("model", "Interpret the 95% confidence interval (11.54, 13.26) for the mean time in minutes to complete a task.", 2, [
                  "We are 95% confident that the true (population) mean time lies between 11.54 and 13.26 minutes.",
