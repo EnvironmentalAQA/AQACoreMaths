@@ -1,6 +1,6 @@
 """Download every public AQA Level 3 Certificate in Mathematical Studies (Core Maths, 1350) question paper, mark scheme and
-examiners' report, plus the specimen papers, from aqa.org.uk into official-papers/.  The preliminary material (PM) for each
-series is NOT copied: the site links to it on AQA's CDN (manifest.json keeps the URLs).
+examiners' report, plus the specimen papers, from aqa.org.uk into official-papers/.  The preliminary material (PM) is
+downloaded for tools/context.py, which shows its pages with the questions that use them.
 
 AQA's assessment-resources page embeds a JSON list of its files (originalFilename + CDN url); we keep the standard-format
 documents (not the modified/enlarged MQP papers) and save them under clean names:
@@ -25,18 +25,18 @@ def get(url):
 
 
 def clean_name(orig):
-    """-> (clean name, download?)  Preliminary material is recorded (linked) but not downloaded."""
+    """-> (clean name, download?)"""
     o = orig.upper()
     if "MQP" in o or "-CM-" in o or "MEA" in o:
         return None, False
-    m = re.match(r"AQA-1350(1|2A|2B|2C)-(SQP|SMS|SPM|SQP-CR)\.PDF$", o)
+    m = re.match(r"AQA-1350(1|2|2A|2B|2C)-(SQP|SMS|SPM|SQP-CR)\.PDF$", o)
     if m:
         k = {"SQP": "QP", "SQP-CR": "QP", "SMS": "MS", "SPM": "PM"}[m.group(2)]
-        return f"AQA-1350-{m.group(1)}-{k}-SPEC.pdf", k != "PM"
+        return f"AQA-1350-{m.group(1)}-{k}-SPEC.pdf", True
     m = re.match(r"AQA-1350(1|2|2A|2B|2C)-(QP|MS|W-MS|WRE|PM|DB|INS)-((?:JUN|NOV)\d\d)\.PDF$", o)
     if m:
         kind = {"QP": "QP", "MS": "MS", "W-MS": "MS", "WRE": "ER", "PM": "PM", "DB": "DB", "INS": "INS"}[m.group(2)]
-        return f"AQA-1350-{m.group(1)}-{kind}-{m.group(3)}.pdf", kind not in ("PM",)
+        return f"AQA-1350-{m.group(1)}-{kind}-{m.group(3)}.pdf", True
     return None, False
 
 

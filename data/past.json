@@ -95,8 +95,8 @@
     ],
     "img": "1-SPEC-03.png",
     "size": [
-     738,
-     313
+     811,
+     1718
     ],
     "ms_page": 6,
     "ms_img": "1-SPEC-03-ms.png",
@@ -150,24 +150,30 @@
    {
     "id": "1-SPEC-05",
     "q": 5,
-    "marks": 0,
+    "marks": 7,
     "essay": false,
-    "stem": "",
+    "stem": "Answer Turn over for the next question • When Carly started work she had a student loan of £12 000 • She started work on January 1 st 2014 with an annual salary of £17 000 • She has to make repayments to the Student Loan Company. • Each year she has to repay 9% of everything she earns in excess of £16 365 • To model her annual repayments, Carly assumed that her salary would increase by £1500 each year. • She set up a simple spreadsheet as shown below. A B C D E 1 End of Repayment Salary ( £ ) year ( £ ) 2 2014 17 000 57.15 3 2015 18 500 192.15 4 2016 20 000 327.15 6 7 8",
     "subs": [
      {
-      "part": null,
-      "marks": 0,
-      "text": "Answer Turn over for the next question • When Carly started work she had a student loan of £12 000 • She started work on January 1 st 2014 with an annual salary of £17 000 • She has to make repayments to the Student Loan Company. • Each year she has to repay 9% of everything she earns in excess of £16 365 • To model her annual repayments, Carly assumed that her salary would increase by £1500 each year. • She set up a simple spreadsheet as shown below. A B C D E 1 End of Repayment Salary ( £ ) year ( £ ) 2 2014 17 000 57.15 3 2015 18 500 192.15 4 2016 20 000 327.15"
+      "part": 1,
+      "marks": 2,
+      "text": "Write a formula for cell C4"
+     },
+     {
+      "part": 2,
+      "marks": 5,
+      "text": "Simple interest at 2% is added to Carly’s outstanding loan at the start of every year. So, after the first year, the outstanding debt is: £12 000 + interest of £240 – repayment of £57.15 Work out when Carly would first owe less than her original student loan of £12 000"
      }
     ],
     "page": 10,
     "pages": [
-     10
+     10,
+     11
     ],
     "img": "1-SPEC-05.png",
     "size": [
      738,
-     472
+     995
     ],
     "ms_page": 11,
     "ms_img": "1-SPEC-05-ms.png",
@@ -179,24 +185,25 @@
    {
     "id": "1-SPEC-06",
     "q": 6,
-    "marks": 0,
+    "marks": 10,
     "essay": false,
     "stem": "",
     "subs": [
      {
       "part": null,
-      "marks": 0,
-      "text": ""
+      "marks": 10,
+      "text": "Turn over for the next question The world’s biggest half-marathon, the Great North Run (GNR), is held annually. The first race took place in 1981 The table below shows the times taken to complete the 2010 race by the 120 members of the ‘all GNR’ club. These are the runners who have taken part every year since the race began. The fastest runner had a time of 89 minutes. The slowest runner had a time of 268 minutes. Length of time, t minutes Number of runners 0 ≤ t < 80 0 80 ≤ t < 100 9 100 ≤ t < 120 35 120 ≤ t < 140 30 140 ≤ t < 160 18 160 ≤ t < 180 10 180 ≤ t < 200 8 200 ≤ t < 280 10 280 ≤ t 0 The times of the ‘all-GNR’ club runners were also recorded in 2005 The data for 2005 is shown as a box and whisker diagram below. 2005 0 20 40 60 80 100 120 140 160 180 200 220 240 260 280 Number of minutes Compare the performance of the ‘all-GNR’ club runners in 2005 and 2010 You may use the grid on the next page if you wish."
      }
     ],
-    "page": 10,
+    "page": 12,
     "pages": [
-     10
+     12,
+     13
     ],
     "img": "1-SPEC-06.png",
     "size": [
      738,
-     39
+     1596
     ],
     "ms_page": 12,
     "ms_img": "1-SPEC-06-ms.png",
@@ -208,58 +215,36 @@
    {
     "id": "1-SPEC-07",
     "q": 7,
-    "marks": 0,
+    "marks": 11,
     "essay": false,
     "stem": "",
     "subs": [
      {
-      "part": null,
-      "marks": 0,
-      "text": ""
+      "part": 1,
+      "marks": 2,
+      "text": "Turn over for the next question DO NOT WRITE ON THIS PAGE ANSWER IN THE SPACES PROVIDED Each year the European Union asks each member country to provide data for the volume of landfill waste per person. What type of data is collected by the European Union? Tick all boxes that apply."
+     },
+     {
+      "part": 2,
+      "marks": 9,
+      "text": "continuous discrete primary secondary You may use Waste on pages 4 and 5 of the Preliminary Material. In recent years people have been encouraged to recycle where possible. However, if waste cannot be recycled it is put into a landfill site. • A new landfill site is to be built for a small town. • The site will have a hole in the ground and the town’s waste will be put into the hole. • The site needs to be used for a minimum of 15 years. This source has been removed due to third-party copyright restrictions. Estimate the dimensions of the hole. Show details of your assumptions and calculations. Answer"
      }
     ],
-    "page": 10,
+    "page": 16,
     "pages": [
-     10
+     16,
+     17
     ],
     "img": "1-SPEC-07.png",
     "size": [
-     738,
-     39
+     811,
+     2140
     ],
     "ms_page": 14,
     "ms_img": "1-SPEC-07-ms.png",
     "ms_size": [
      703,
      1576
-    ]
-   },
-   {
-    "id": "1-SPEC-08",
-    "q": 8,
-    "marks": 28,
-    "essay": false,
-    "stem": "",
-    "subs": [
-     {
-      "part": null,
-      "marks": 28,
-      "text": "5 (a) Write a formula for cell C4 5 (b) Simple interest at 2% is added to Carly’s outstanding loan at the start of every year. So, after the first year, the outstanding debt is: £12 000 + interest of £240 – repayment of £57.15 Work out when Carly would first owe less than her original student loan of £12 000 Turn over for the next question 6 The world’s biggest half-marathon, the Great North Run (GNR), is held annually. The first race took place in 1981 The table below shows the times taken to complete the 2010 race by the 120 members of the ‘all GNR’ club. These are the runners who have taken part every year since the race began. The fastest runner had a time of 89 minutes. The slowest runner had a time of 268 minutes. Length of time, t minutes Number of runners 0 ≤ t < 80 0 80 ≤ t < 100 9 100 ≤ t < 120 35 120 ≤ t < 140 30 140 ≤ t < 160 18 160 ≤ t < 180 10 180 ≤ t < 200 8 200 ≤ t < 280 10 280 ≤ t 0 The times of the ‘all-GNR’ club runners were also recorded in 2005 The data for 2005 is shown as a box and whisker diagram below. 2005 0 20 40 60 80 100 120 140 160 180 200 220 240 260 280 Number of minutes Compare the performance of the ‘all-GNR’ club runners in 2005 and 2010 You may use the grid on the next page if you wish. Turn over for the next question DO NOT WRITE ON THIS PAGE ANSWER IN THE SPACES PROVIDED 7 (a) Each year the European Union asks each member country to provide data for the volume of landfill waste per person. What type of data is collected by the European Union? Tick all boxes that apply. continuous discrete primary secondary 7 (b) You may use Waste on pages 4 and 5 of the Preliminary Material. In recent years people have been encouraged to recycle where possible. However, if waste cannot be recycled it is put into a landfill site. • A new landfill site is to be built for a small town. • The site will have a hole in the ground and the town’s waste will be put into the hole. • The site needs to be used for a minimum of 15 years. This source has been removed due to third-party copyright restrictions. Estimate the dimensions of the hole. Show details of your assumptions and calculations. Answer"
-     }
-    ],
-    "page": 10,
-    "pages": [
-     10,
-     11,
-     12,
-     13,
-     16,
-     17
-    ],
-    "img": "1-SPEC-08.png",
-    "size": [
-     738,
-     3046
     ]
    }
   ]
@@ -832,8 +817,8 @@
     ],
     "img": "1-JUN17-08.png",
     "size": [
-     738,
-     957
+     811,
+     2587
     ],
     "ms_page": 19,
     "ms_img": "1-JUN17-08-ms.png",
@@ -912,8 +897,8 @@
     ],
     "img": "1-JUN17-10.png",
     "size": [
-     738,
-     1811
+     811,
+     2511
     ],
     "ms_page": 24,
     "ms_img": "1-JUN17-10-ms.png",
@@ -1188,8 +1173,8 @@
     ],
     "img": "1-JUN18-08.png",
     "size": [
-     738,
-     2111
+     811,
+     3453
     ],
     "ms_page": 16,
     "ms_img": "1-JUN18-08-ms.png",
@@ -1223,8 +1208,8 @@
     ],
     "img": "1-JUN18-09.png",
     "size": [
-     738,
-     1982
+     811,
+     3066
     ],
     "ms_page": 21,
     "ms_img": "1-JUN18-09-ms.png",
@@ -1270,7 +1255,7 @@
     "img": "1-JUN19-01.png",
     "size": [
      738,
-     507
+     469
     ],
     "ms_page": 3,
     "ms_img": "1-JUN19-01-ms.png",
@@ -1315,7 +1300,7 @@
     "img": "1-JUN19-02.png",
     "size": [
      738,
-     1429
+     1467
     ],
     "ms_page": 5,
     "ms_img": "1-JUN19-02-ms.png",
@@ -1752,8 +1737,8 @@
     ],
     "img": "1-NOV21-06.png",
     "size": [
-     738,
-     1547
+     811,
+     2491
     ],
     "ms_page": 9,
     "ms_img": "1-NOV21-06-ms.png",
@@ -1787,8 +1772,8 @@
     ],
     "img": "1-NOV21-07.png",
     "size": [
-     738,
-     1556
+     811,
+     2463
     ],
     "ms_page": 10,
     "ms_img": "1-NOV21-07-ms.png",
@@ -1822,8 +1807,8 @@
     ],
     "img": "1-NOV21-08.png",
     "size": [
-     738,
-     1816
+     811,
+     3475
     ],
     "ms_page": 15,
     "ms_img": "1-NOV21-08-ms.png",
@@ -2110,8 +2095,8 @@
     ],
     "img": "1-JUN22-06.png",
     "size": [
-     738,
-     2027
+     811,
+     3071
     ],
     "ms_page": 13,
     "ms_img": "1-JUN22-06-ms.png",
@@ -2215,8 +2200,8 @@
     ],
     "img": "1-JUN22-09.png",
     "size": [
-     738,
-     1845
+     811,
+     2603
     ],
     "ms_page": 20,
     "ms_img": "1-JUN22-09-ms.png",
@@ -2409,8 +2394,8 @@
     ],
     "img": "1-JUN23-05.png",
     "size": [
-     738,
-     755
+     811,
+     1689
     ],
     "ms_page": 15,
     "ms_img": "1-JUN23-05-ms.png",
@@ -2444,8 +2429,8 @@
     ],
     "img": "1-JUN23-06.png",
     "size": [
-     738,
-     1841
+     811,
+     2759
     ],
     "ms_page": 16,
     "ms_img": "1-JUN23-06-ms.png",
@@ -2509,8 +2494,8 @@
     ],
     "img": "1-JUN23-08.png",
     "size": [
-     738,
-     1988
+     811,
+     3551
     ],
     "ms_page": 24,
     "ms_img": "1-JUN23-08-ms.png",
@@ -2790,8 +2775,8 @@
     ],
     "img": "1-JUN24-07.png",
     "size": [
-     738,
-     1810
+     811,
+     3189
     ],
     "ms_page": 15,
     "ms_img": "1-JUN24-07-ms.png",
@@ -2855,8 +2840,8 @@
     ],
     "img": "1-JUN24-09.png",
     "size": [
-     738,
-     1991
+     811,
+     3071
     ],
     "ms_page": 27,
     "ms_img": "1-JUN24-09-ms.png",
@@ -3132,8 +3117,8 @@
     ],
     "img": "1-JUN25-07.png",
     "size": [
-     738,
-     2041
+     811,
+     3221
     ],
     "ms_page": 12,
     "ms_img": "1-JUN25-07-ms.png",
@@ -3167,8 +3152,8 @@
     ],
     "img": "1-JUN25-08.png",
     "size": [
-     738,
-     1564
+     811,
+     2719
     ],
     "ms_page": 17,
     "ms_img": "1-JUN25-08-ms.png",
@@ -3340,8 +3325,8 @@
     ],
     "img": "2A-SPEC-03.png",
     "size": [
-     738,
-     691
+     811,
+     1903
     ],
     "ms_page": 5,
     "ms_img": "2A-SPEC-03-ms.png",
@@ -3849,8 +3834,8 @@
     ],
     "img": "2A-JUN17-02.png",
     "size": [
-     738,
-     2733
+     811,
+     4549
     ],
     "ms_page": 6,
     "ms_img": "2A-JUN17-02-ms.png",
@@ -4081,8 +4066,8 @@
     ],
     "img": "2A-JUN18-01.png",
     "size": [
-     738,
-     3716
+     811,
+     6168
     ],
     "ms_page": 3,
     "ms_img": "2A-JUN18-01-ms.png",
@@ -4746,8 +4731,8 @@
     ],
     "img": "2A-NOV21-02.png",
     "size": [
-     738,
-     2818
+     811,
+     5138
     ],
     "ms_page": 5,
     "ms_img": "2A-NOV21-02-ms.png",
@@ -5062,8 +5047,8 @@
     ],
     "img": "2A-JUN22-02.png",
     "size": [
-     738,
-     3662
+     811,
+     5377
     ],
     "ms_page": 6,
     "ms_img": "2A-JUN22-02-ms.png",
@@ -5402,8 +5387,8 @@
     ],
     "img": "2A-JUN23-02.png",
     "size": [
-     738,
-     3212
+     811,
+     5115
     ],
     "ms_page": 7,
     "ms_img": "2A-JUN23-02-ms.png",
@@ -5723,8 +5708,8 @@
     ],
     "img": "2A-JUN24-01.png",
     "size": [
-     738,
-     2830
+     811,
+     5099
     ],
     "ms_page": 5,
     "ms_img": "2A-JUN24-01-ms.png",
@@ -5758,8 +5743,8 @@
     ],
     "img": "2A-JUN24-02.png",
     "size": [
-     738,
-     1243
+     811,
+     3512
     ],
     "ms_page": 15,
     "ms_img": "2A-JUN24-02-ms.png",
@@ -6163,8 +6148,8 @@
     ],
     "img": "2A-JUN25-02.png",
     "size": [
-     738,
-     2613
+     811,
+     5605
     ],
     "ms_page": 7,
     "ms_img": "2A-JUN25-02-ms.png",
@@ -6506,8 +6491,8 @@
     ],
     "img": "2B-SPEC-03.png",
     "size": [
-     738,
-     764
+     811,
+     1976
     ],
     "ms_page": 5,
     "ms_img": "2B-SPEC-03-ms.png",
@@ -7062,8 +7047,8 @@
     ],
     "img": "2B-JUN17-02.png",
     "size": [
-     738,
-     2707
+     811,
+     4523
     ],
     "ms_page": 7,
     "ms_img": "2B-JUN17-02-ms.png",
@@ -7280,8 +7265,8 @@
     ],
     "img": "2B-JUN18-01.png",
     "size": [
-     738,
-     3716
+     811,
+     6168
     ],
     "ms_page": 3,
     "ms_img": "2B-JUN18-01-ms.png",
@@ -7895,8 +7880,8 @@
     ],
     "img": "2B-NOV21-02.png",
     "size": [
-     738,
-     2818
+     811,
+     5138
     ],
     "ms_page": 5,
     "ms_img": "2B-NOV21-02-ms.png",
@@ -8197,8 +8182,8 @@
     ],
     "img": "2B-JUN22-02.png",
     "size": [
-     738,
-     3662
+     811,
+     5377
     ],
     "ms_page": 6,
     "ms_img": "2B-JUN22-02-ms.png",
@@ -8509,8 +8494,8 @@
     ],
     "img": "2B-JUN23-02.png",
     "size": [
-     738,
-     3156
+     811,
+     5059
     ],
     "ms_page": 7,
     "ms_img": "2B-JUN23-02-ms.png",
@@ -8788,8 +8773,8 @@
     ],
     "img": "2B-JUN24-01.png",
     "size": [
-     738,
-     2828
+     811,
+     5097
     ],
     "ms_page": 5,
     "ms_img": "2B-JUN24-01-ms.png",
@@ -8823,8 +8808,8 @@
     ],
     "img": "2B-JUN24-02.png",
     "size": [
-     738,
-     1243
+     811,
+     3512
     ],
     "ms_page": 15,
     "ms_img": "2B-JUN24-02-ms.png",
@@ -9182,8 +9167,8 @@
     ],
     "img": "2B-JUN25-02.png",
     "size": [
-     738,
-     2613
+     811,
+     5605
     ],
     "ms_page": 7,
     "ms_img": "2B-JUN25-02-ms.png",
@@ -9467,8 +9452,8 @@
     ],
     "img": "2C-SPEC-03.png",
     "size": [
-     738,
-     793
+     811,
+     2005
     ],
     "ms_page": 5,
     "ms_img": "2C-SPEC-03-ms.png",
@@ -10030,8 +10015,8 @@
     ],
     "img": "2C-JUN17-02.png",
     "size": [
-     738,
-     2743
+     811,
+     4559
     ],
     "ms_page": 7,
     "ms_img": "2C-JUN17-02-ms.png",
@@ -10259,8 +10244,8 @@
     ],
     "img": "2C-JUN18-01.png",
     "size": [
-     738,
-     3716
+     811,
+     6168
     ],
     "ms_page": 3,
     "ms_img": "2C-JUN18-01-ms.png",
@@ -10873,8 +10858,8 @@
     ],
     "img": "2C-NOV21-02.png",
     "size": [
-     738,
-     2818
+     811,
+     5138
     ],
     "ms_page": 5,
     "ms_img": "2C-NOV21-02-ms.png",
@@ -11215,8 +11200,8 @@
     ],
     "img": "2C-JUN22-02.png",
     "size": [
-     738,
-     3662
+     811,
+     5377
     ],
     "ms_page": 6,
     "ms_img": "2C-JUN22-02-ms.png",
@@ -11524,8 +11509,8 @@
     ],
     "img": "2C-JUN23-02.png",
     "size": [
-     738,
-     3219
+     811,
+     5122
     ],
     "ms_page": 7,
     "ms_img": "2C-JUN23-02-ms.png",
@@ -11809,8 +11794,8 @@
     ],
     "img": "2C-JUN24-01.png",
     "size": [
-     738,
-     2832
+     811,
+     5101
     ],
     "ms_page": 5,
     "ms_img": "2C-JUN24-01-ms.png",
@@ -11844,8 +11829,8 @@
     ],
     "img": "2C-JUN24-02.png",
     "size": [
-     738,
-     1243
+     811,
+     3512
     ],
     "ms_page": 15,
     "ms_img": "2C-JUN24-02-ms.png",
@@ -12200,8 +12185,8 @@
     ],
     "img": "2C-JUN25-02.png",
     "size": [
-     738,
-     2613
+     811,
+     5605
     ],
     "ms_page": 7,
     "ms_img": "2C-JUN25-02-ms.png",
