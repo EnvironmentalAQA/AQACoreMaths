@@ -6,7 +6,7 @@ from the question's numbers, difficulty 1–5), quick checks, every real AQA 135
 its mark scheme, mock papers (Paper 1 and Paper 2A/2B/2C, 60 marks each), a formulae page, a paper builder with PDF export, search
 and quick-fire. Progress is kept in localStorage under the `aqacm:` prefix.
 
-The preliminary material for each paper is linked on AQA's site, not copied. There is no older qualification, so no old-spec questions.
+The preliminary material pages a question uses are shown under it (`tools/context.py`; June 2016 and June 2019 are not on AQA's site). There is no older qualification, so no old-spec questions.
 
 ## Build
     python tools/fetch_aqa.py                  # real papers, mark schemes, inserts, preliminary material -> official-papers/

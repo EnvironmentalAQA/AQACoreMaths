@@ -111,6 +111,9 @@ def parse_qp(path, paper):
                     m2 = LAB_SPEC.match(l["t"])
                     if m2:
                         mq, mp = int(m2.group(1)), None
+                # a numbered spreadsheet row looks like the next question's label: a question cannot end before its first mark tag
+                if mq == q + 1 and q and not (marks and marks[-1][:2] > labels[-1][:2]):
+                    mq = None
                 if mq is not None and mq in (q, q + 1) and mq > 0:
                     # "0 7" printed on its own line above ". 2" (JUN17 style) -> look for the part on the next span
                     q = mq
