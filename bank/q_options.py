@@ -9,6 +9,15 @@ def gbp(x, dp=2):
     return ("−£" if x < 0 else "£") + f"{abs(x):,.{dp}f}"
 
 
+def qty(s, unit):
+    """a formatted number with its unit: £12.07 but 44.6 minutes"""
+    return f"£{s}" if unit.startswith("£") else f"{s} {unit}"
+
+
+def weeks(n, unit):
+    return f"{n} {unit[:-1] if n == 1 else unit}"
+
+
 QUESTIONS = []
 add = QUESTIONS.append
 Z = {90: 1.6449, 95: 1.9600, 99: 2.5758}
@@ -65,10 +74,10 @@ for qid, intro, n, xb, sd, lv, u, claim_v, claim in CIS:
         verdict = ("the interval lies entirely above 18, so the claim is not supported" if lo > claim_v else "the interval includes values below 18, so the claim is plausible") if "under" in claim else \
                   ("the whole interval is above 25 g, so the claim is supported" if lo > claim_v else "the interval includes values below 25 g, so the claim cannot be confirmed")
     else:
-        verdict = f"{claim_v:g} is {'inside' if inside else 'outside'} the interval, so the claim is {'plausible / not rejected' if inside else 'not supported'}"
+        verdict = f"{'£' if u == '£' else ''}{claim_v:g} is {'inside' if inside else 'outside'} the interval, so the claim is {'plausible / not rejected' if inside else 'not supported'}"
     add(Q(qid, "confidence-intervals", title="Confidence intervals", intro=intro, parts=[
         P(f"Construct a {lv}% confidence interval for the population mean.", 3,
-          [f"B1: z = {z:.4g}", f"M1: {xb:g} ± {z:.4g} × {sd:g} ÷ √{n}", f"A1: ({lo:.3f}, {hi:.3f}) {u}"], d=2),
+          [f"B1: z = {z:.4g}", f"M1: {xb:g} ± {z:.4g} × {sd:g} ÷ √{n}", f"A1: (£{lo:.2f}, £{hi:.2f})" if u == "£" else f"A1: ({lo:.3f}, {hi:.3f}) {u}"], d=2),
         P(f"Someone claims that {claim}. Comment on this claim.", 1, [f"E1: {verdict} (follow through their interval)"], d=3),
         P("Explain why a larger sample would be useful.", 1, ["E1: it reduces the standard error (σ/√n), giving a narrower, more precise interval"], d=2),
     ]))
@@ -76,21 +85,21 @@ for qid, intro, n, xb, sd, lv, u, claim_v, claim in CIS:
 # =========================================================================== 2A.3 correlation and regression
 DATASETS = [
     ("N-REG-1", "A café records the maximum temperature, x °C, and the number of iced drinks sold, y, on 8 days.", "x (°C)", "y (drinks)",
-     [14, 17, 19, 21, 23, 25, 27, 30], [22, 31, 35, 44, 48, 55, 61, 70], 24, 40, "°C", "iced drinks"),
+     [14, 17, 19, 21, 23, 25, 27, 30], [22, 31, 35, 44, 48, 55, 61, 70], 24, 40, "each extra 1 °C, about {} more iced drinks are sold"),
     ("N-REG-2", "A delivery firm records the distance, x km, and the time taken, y minutes, for 7 deliveries.", "x (km)", "y (min)",
-     [3, 5, 8, 10, 12, 15, 18], [11, 16, 22, 26, 31, 36, 44], 9, 30, "km", "minutes"),
+     [3, 5, 8, 10, 12, 15, 18], [11, 16, 22, 26, 31, 36, 44], 9, 30, "each extra 1 km, the delivery takes about {} minutes longer"),
     ("N-REG-3", "A shop records the amount spent on advertising, £x hundred, and sales, £y thousand, over 8 months.", "x (£100s)", "y (£1000s)",
-     [2, 3, 4, 5, 6, 7, 8, 10], [21, 24, 27, 26, 31, 34, 33, 39], 9, 20, "£100s", "£1000s of sales"),
+     [2, 3, 4, 5, 6, 7, 8, 10], [21, 24, 27, 26, 31, 34, 33, 39], 9, 20, "each extra £100 spent on advertising, sales rise by about £{} thousand"),
     ("N-REG-4", "The age, x years, and value, £y thousand, of 7 second-hand cars of one model.", "x (years)", "y (£1000s)",
-     [1, 2, 3, 4, 6, 7, 9], [21.5, 19.0, 16.8, 15.1, 11.9, 10.2, 7.4], 5, 14, "years", "£1000s"),
+     [1, 2, 3, 4, 6, 7, 9], [21.5, 19.0, 16.8, 15.1, 11.9, 10.2, 7.4], 5, 14, "each extra year of age, the value falls by about £{} thousand"),
     ("N-REG-5", "The hours of revision, x, and test score, y, of 8 students.", "x (hours)", "y (score)",
-     [2, 4, 5, 6, 8, 9, 11, 12], [38, 45, 51, 49, 60, 64, 70, 72], 7, 25, "hours", "marks"),
+     [2, 4, 5, 6, 8, 9, 11, 12], [38, 45, 51, 49, 60, 64, 70, 72], 7, 25, "each extra hour of revision, the score rises by about {} marks"),
     ("N-REG-6", "The engine size, x litres, and fuel economy, y miles per gallon, of 7 cars.", "x (litres)", "y (mpg)",
-     [1.0, 1.2, 1.4, 1.6, 2.0, 2.5, 3.0], [58, 55, 52, 49, 44, 38, 31], 1.8, 4.0, "litres", "mpg"),
+     [1.0, 1.2, 1.4, 1.6, 2.0, 2.5, 3.0], [58, 55, 52, 49, 44, 38, 31], 1.8, 4.0, "each extra 1 litre of engine size, fuel economy falls by about {} miles per gallon"),
     ("N-REG-7", "The arm span, x cm, and height, y cm, of 8 students.", "x (cm)", "y (cm)",
-     [152, 158, 163, 166, 170, 174, 179, 185], [155, 160, 162, 168, 171, 173, 181, 184], 168, 130, "cm", "cm"),
+     [152, 158, 163, 166, 170, 174, 179, 185], [155, 160, 162, 168, 171, 173, 181, 184], 168, 130, "each extra 1 cm of arm span, height is about {} cm greater"),
 ]
-for qid, intro, hx, hy, xs, ys, xin, xout, ux, uy in DATASETS:
+for qid, intro, hx, hy, xs, ys, xin, xout, grad in DATASETS:
     n = len(xs)
     mx, my = smean(xs), smean(ys)
     sxy = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
@@ -104,7 +113,7 @@ for qid, intro, hx, hy, xs, ys, xin, xout, ux, uy in DATASETS:
         P("Calculate the product moment correlation coefficient and interpret it in context.", 2,
           [f"B1: r = {r:.3f} (calculator)", f"E1: {kind} correlation – as x increases, y tends to {'increase' if r > 0 else 'decrease'}"], d=2),
         P("Find the equation of the regression line of y on x, in the form y = a + bx.", 2, [f"M1: a or b correct (b = {b:.4g})", f"A1: y = {a:.4g} {'+' if b >= 0 else '−'} {abs(b):.4g}x"], d=2),
-        P(f"Interpret the gradient of the regression line in context.", 1, [f"E1: for each extra 1 {ux}, y changes by about {b:.3g} {uy}"], d=2),
+        P(f"Interpret the gradient of the regression line in context.", 1, ["E1: for " + grad.format(f"{abs(b):.3g}") + " (on average)"], d=2),
         P(f"Use your equation to estimate y when x = {xin:g}, and explain why using it for x = {xout:g} would be unreliable.", 2,
           [f"B1: {a + b * xin:.4g} (follow through their line)", f"E1: x = {xout:g} is outside the range of the data ({min(xs):g} to {max(xs):g}) – extrapolation; the relationship may not continue"], d=3),
     ]))
@@ -140,6 +149,14 @@ def cpa(acts):
     return es, lf, fl, length, crit
 
 
+def crit_paths(acts, es, fl, length):
+    """each critical path as a list of activities, start to finish"""
+    def walk(k):
+        nxt = [s for s in acts if k in acts[s][1] and fl[s] == 0 and es[s] == es[k] + acts[k][0]]
+        return [[k] + p for s in nxt for p in walk(s)] if nxt else [[k]]
+    return [p for k in acts if fl[k] == 0 and es[k] == 0 for p in walk(k)]
+
+
 NETS = [
     ("K-CPA-1", "A family is renovating a kitchen. The activities, durations (days) and immediate predecessors are:",
      {"A": (2, []), "B": (3, []), "C": (4, ["A"]), "D": (2, ["A", "B"]), "E": (5, ["C"]), "F": (3, ["D"]), "G": (2, ["E", "F"])},
@@ -162,6 +179,7 @@ NETS = [
 ]
 for qid, intro, acts, names in NETS:
     es, lf, fl, length, crit = cpa(acts)
+    paths = [" → ".join(p) for p in crit_paths(acts, es, fl, length)]
     rows = [[k, names[k], str(d), ", ".join(pr) or "–"] for k, (d, pr) in acts.items()]
     noncrit = next(k for k in acts if fl[k] > 0)
     unit = "weeks" if "weeks" in intro else "days"
@@ -169,10 +187,11 @@ for qid, intro, acts, names in NETS:
         P("Draw an activity network and find the earliest start time of every activity.", 3,
           ["M1: network with correct dependencies (activity on node or arc)", "M1: forward pass – earliest start = largest (earliest start + duration) over predecessors",
            "A1: " + ", ".join(f"{k} {es[k]}" for k in acts)], d=3),
-        P("Find the minimum completion time and the critical path.", 2, [f"B1: {length} {unit}", f"B1: {' → '.join(crit)}"], d=2),
+        P("Find the minimum completion time and the critical path" + ("." if len(paths) == 1 else "(s)."), 2,
+          [f"B1: {length} {unit}", f"B1: {paths[0]}" if len(paths) == 1 else f"B1: there are two critical paths: {' and '.join(paths)}"], d=2),
         P(f"Find the total float of activity {noncrit}, and explain what it means.", 2,
-          [f"B1: {fl[noncrit]} {unit} (latest finish {lf[noncrit]} − earliest start {es[noncrit]} − duration {acts[noncrit][0]})",
-           f"E1: activity {noncrit} can be delayed by up to {fl[noncrit]} {unit} without delaying the whole project"], d=3),
+          [f"B1: {weeks(fl[noncrit], unit)} (latest finish {lf[noncrit]} − earliest start {es[noncrit]} − duration {acts[noncrit][0]})",
+           f"E1: activity {noncrit} can be delayed by up to {weeks(fl[noncrit], unit)} without delaying the whole project"], d=3),
         P(f"Activity {crit[1]} is delayed by 2 {unit}. What effect does this have on the project?", 1, [f"B1: the project is delayed by 2 {unit} (to {length + 2}) because {crit[1]} is critical"], d=2),
     ]))
 
@@ -198,7 +217,7 @@ for qid, intro, prev, sens, fp, n in SCREEN:
         P("Draw a tree diagram and find the probability that a randomly chosen case tests positive.", 3,
           [f"B1: tree with correct probabilities {prev:g}, {1 - prev:g}; {sens:g}, {1 - sens:.3g}; {fp:g}, {1 - fp:.3g}", f"M1: {prev:g} × {sens:g} + {1 - prev:g} × {fp:g}", f"A1: {ppos:.4f}"], d=2),
         P("Given that a case tests positive, find the probability that it really is positive.", 2, [f"M1: {prev * sens:.4f} ÷ {ppos:.4f}", f"A1: {cond:.3f}"], d=4),
-        P(f"Out of {n:,} cases, how many false positives would you expect?", 1, [f"B1: {(1 - prev) * fp * n:.0f}"], d=2),
+        P(f"Out of {n:,} cases, how many false positives would you expect?", 1, [f"B1: {(1 - prev) * fp * n + 1e-9:.0f}"], d=2),
         P("Comment on the usefulness of the test.", 1, [f"E1: {'most' if cond < 0.5 else 'many'} positive results are false (only {cond:.0%} are true), so positives need a follow-up test; it is good at finding true cases"], d=3),
     ]))
 
@@ -224,30 +243,33 @@ INSUR = [("K-INS-1", "A phone costs £720 to replace. The probability it is lost
          ("K-INS-2", "A bike costs £950. The probability of it being stolen in a year is 0.05. Insurance costs £64 a year with a £50 excess.", 950, 0.05, 64),
          ("K-INS-3", "An extended warranty for a £499 washing machine costs £89 for 3 years. The probability of a costly fault in that time is 0.12; an average repair costs £180.", 180, 0.12, 89)]
 for qid, intro, cost, p, prem in INSUR:
-    ex = cost * p if "excess" not in intro else (cost - 50) * p
+    ex = cost * p
+    total = prem + (50 * p if "excess" in intro else 0)        # the excess is still paid if there is a claim
     add(Q(qid, "probability-expected", title="Insurance and expected cost", intro=intro, parts=[
-        P("Work out the expected cost of claims without insurance, and compare it with the cost of the insurance.", 3,
-          [f"M1: {'(' + str(cost) + ' − 50)' if 'excess' in intro else cost} × {p}", f"A1: expected cost {gbp(ex)}", f"A1: insurance costs {gbp(prem)}, which is {'more' if prem > ex else 'less'} than the expected cost"], d=2),
+        P("Work out the expected cost per year without insurance, and compare it with the cost of the insurance." if "3 years" not in intro else
+          "Work out the expected cost of repairs without the warranty, and compare it with the cost of the warranty.", 3,
+          [f"M1: {cost} × {p}", f"A1: expected cost {gbp(ex)}",
+           (f"A1: insurance costs {gbp(prem)}" if total == prem else f"A1: expected cost with insurance {gbp(prem)} + {p} × £50 excess = {gbp(total)}") + f", which is {'more' if total > ex else 'less'} than the expected cost without it"], d=2),
         P("Give one reason why someone might still buy the insurance.", 1, ["E1: to avoid a large, unaffordable one-off cost – peace of mind; expected value ignores how bad the loss would be"], d=2),
     ]))
 
-TREES = [("K-DT-1", "A festival organiser must decide whether to buy weather insurance for £4 000. If it rains (probability 0.3) she loses £20 000 without insurance; insurance pays £18 000 if it rains.", 0.3, 20000, 4000, 18000)]
+TREES = [("K-DT-1", "A festival organiser must decide whether to buy weather insurance for £4 000. If it rains (probability 0.3) they lose £20 000 without insurance; insurance pays £18 000 if it rains.", 0.3, 20000, 4000, 18000)]
 for qid, intro, p, loss, prem, pay in TREES:
     ev_no = -p * loss
     ev_yes = -prem - p * (loss - pay)
     add(Q(qid, "probability-expected", title="Decision trees", intro=intro, parts=[
-        P("Draw a decision tree and find the expected cost of each option.", 3, ["M1: decision tree with two options and chance nodes", f"A1: no insurance: {gbp(ev_no, 0)}", f"A1: insurance: {gbp(ev_yes, 0)}"], d=3),
-        P("Which option should she choose on expected value? Give one other factor she should consider.", 2,
-          [f"B1: {'no insurance' if ev_no > ev_yes else 'insurance'} (higher expected value)", "E1: e.g. whether she could survive a £20 000 loss – attitude to risk"], d=3),
+        P("Draw a decision tree and find the expected cost of each option.", 3, ["M1: decision tree with two options and chance nodes", f"A1: no insurance: {p} × {gbp(loss, 0)} = {gbp(-ev_no, 0)}", f"A1: insurance: {gbp(prem, 0)} + {p} × {gbp(loss - pay, 0)} = {gbp(-ev_yes, 0)}"], d=3),
+        P("Which option should they choose on expected value? Give one other factor they should consider.", 2,
+          [f"B1: {'no insurance' if ev_no > ev_yes else 'insurance'} (lower expected cost)", "E1: e.g. whether they could survive a £20 000 loss – attitude to risk"], d=3),
     ]))
 
-TWOWAY = [("K-TW-1", "In a survey of 240 adults, 132 have a pet. Of the 96 people living in flats, 30 have a pet.", 240, 132, 96, 30, "lives in a flat", "has a pet"),
-          ("K-TW-2", "Of 400 students, 180 study a science. 150 students play a sport, and 70 study a science and play a sport.", 400, 180, 150, 70, "plays a sport", "studies a science")]
+TWOWAY = [("K-TW-1", "In a survey of 240 adults, 132 have a pet. Of the 96 people living in flats, 30 have a pet.", 240, 132, 96, 30, "live in a flat", "have a pet"),
+          ("K-TW-2", "Of 400 students, 180 study a science. 150 students play a sport, and 70 study a science and play a sport.", 400, 180, 150, 70, "play a sport", "study a science")]
 for qid, intro, n, a, b, ab, bdesc, adesc in TWOWAY:
     add(Q(qid, "probability-expected", title="Two-way tables and conditional probability", intro=intro, parts=[
         P("Show the information in a two-way table.", 2, ["B1: correct table structure with totals", f"B1: all entries correct ({ab}, {b - ab}, {a - ab}, {n - a - b + ab})"], d=1),
-        P(f"A person is chosen at random. Find the probability that they {adesc} given that they {bdesc}.", 2, [f"M1: {ab} ÷ {b}", f"A1: {ab / b:.3f}"], d=2),
-        P("Are the two events independent? Give a reason.", 1, [f"B1: {'no' if abs(ab / b - a / n) > 1e-9 else 'yes'} – P(A | B) = {ab / b:.3f} compared with P(A) = {a / n:.3f}"], d=3),
+        P(f"A person is chosen at random. Find the probability that they {adesc} given that they {bdesc}.", 2, [f"M1: {ab} ÷ {b}", f"A1: {ab / b:.4g}"], d=2),
+        P("Are the two events independent? Give a reason.", 1, [f"B1: {'no' if abs(ab / b - a / n) > 1e-9 else 'yes'} – P({adesc} | {bdesc}) = {ab / b:.4g}, which is not equal to P({adesc}) = {a / n:.4g}"], d=3),
     ]))
 
 # =========================================================================== 2B.3 cost-benefit and risk
@@ -263,8 +285,8 @@ for qid, intro, cost, net, life in CBAS:
         P("Give two non-financial factors that should be considered.", 2, ["B1: e.g. environmental benefit / reduced emissions", "B1: e.g. disruption during installation / appearance / reliability / future price changes"], d=2),
     ]))
 
-RISKM = [("K-RSK-1", "A company scores risks on a 1–5 scale for likelihood and impact. Risk score = likelihood × impact.", [("supplier failure", 3, 4), ("IT outage", 4, 3), ("fire", 1, 5), ("staff illness", 4, 2)]),
-         ("K-RSK-2", "A school trip leader scores risks as likelihood (1–5) × impact (1–5).", [("coach delay", 4, 2), ("student injury", 2, 4), ("lost passport", 2, 3), ("bad weather", 3, 2)])]
+RISKM = [("K-RSK-1", "A company scores risks on a 1–5 scale for likelihood and impact. Risk score = likelihood × impact.", [("supplier failure", 3, 4), ("IT outage", 3, 3), ("fire", 1, 5), ("staff illness", 4, 2)]),
+         ("K-RSK-2", "A school trip leader scores risks as likelihood (1–5) × impact (1–5).", [("coach delay", 4, 2), ("student injury", 2, 5), ("lost passport", 2, 3), ("bad weather", 3, 2)])]
 for qid, intro, risks in RISKM:
     sc = [(nm, l * i) for nm, l, i in risks]
     top = max(sc, key=lambda x: x[1])
@@ -276,7 +298,7 @@ for qid, intro, risks in RISKM:
 
 # =========================================================================== 2C.1 graphs of functions and models
 EXPS = [("G-EXP-1", "The number of users of a new app, N thousand, t months after launch is modelled by N = 4.5 × 1.32ᵗ.", 4.5, 1.32, 6, 100, "thousand users", "months"),
-        ("G-EXP-2", "The value of a painting, £V thousand, t years after purchase is modelled by V = 12 × 1.07ᵗ.", 12, 1.07, 10, 30, "£ thousand", "years"),
+        ("G-EXP-2", "The value of a painting, £V thousand, t years after purchase is modelled by V = 12 × 1.07ᵗ.", 12, 1.07, 10, 30, "£", "years"),
         ("G-EXP-3", "The temperature difference, D °C, between a cup of tea and the room, t minutes after it is made, is modelled by D = 70 × 0.93ᵗ.", 70, 0.93, 10, 20, "°C", "minutes"),
         ("G-EXP-4", "The mass, m grams, of a radioactive sample after t days is modelled by m = 250 × 0.85ᵗ.", 250, 0.85, 5, 50, "g", "days"),
         ("G-EXP-5", "The population of a town, P thousand, t years after 2020 is modelled by P = 38 × 1.024ᵗ.", 38, 1.024, 8, 50, "thousand", "years")]
@@ -285,8 +307,8 @@ for qid, intro, A, b, t1, thr, u, tu in EXPS:
     tt = math.log(thr / A) / math.log(b)
     grow = b > 1
     add(Q(qid, "graphs-functions", title="Exponential models", intro=intro, parts=[
-        P(f"Interpret the numbers {A:g} and {b:g} in this model.", 2, [f"B1: {A:g} is the initial value (at t = 0)", f"B1: {b:g} means the quantity is multiplied by {b:g} each {tu[:-1]} – {'an increase' if grow else 'a decrease'} of {abs(b - 1) * 100:.0f}% per {tu[:-1]}"], d=2),
-        P(f"Work out the value when t = {t1}.", 1, [f"B1: {v:.4g} {u}"], d=1),
+        P(f"Interpret the numbers {A:g} and {b:g} in this model.", 2, [f"B1: {A:g} is the initial value (at t = 0)", f"B1: {b:g} means the quantity is multiplied by {b:g} each {tu[:-1]} – {'an increase' if grow else 'a decrease'} of {abs(b - 1) * 100:.3g}% per {tu[:-1]}"], d=2),
+        P(f"Work out the value when t = {t1}.", 1, [f"B1: £{v:.4g} thousand" if u == "£" else f"B1: {v:.4g} {u}"], d=1),
         P(f"Find the value of t when the model first {'reaches' if grow else 'falls below'} {thr:g}.", 2,
           [f"M1: trial and improvement, graph, or logarithms: {A:g} × {b:g}ᵗ = {thr:g}", f"A1: t = {tt:.2f} ({tu}) – so during the {math.ceil(tt)}{'th' if math.ceil(tt) % 10 not in (1, 2, 3) or 10 < math.ceil(tt) % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}[math.ceil(tt) % 10]} {tu[:-1]}"], d=3),
         P("Give one limitation of using this model in the long term.", 1, [f"E1: {'exponential growth cannot continue for ever – limits such as market size or resources' if grow else 'the model never reaches zero / real conditions may change'}"], d=2),
@@ -304,17 +326,17 @@ for qid, intro, x1, y1, x2, y2, u, xq in LINS:
         P(f"Use your equation to find y when x = {xq:g}.", 1, [f"B1: {m * xq + c:.4g}"], d=1),
     ]))
 
-QUADS = [("G-QUA-1", "A company’s weekly profit, £P, from selling items at £x each is modelled by P = −20x² + 1 400x − 15 000.", -20, 1400, -15000, "£", "price"),
-         ("G-QUA-2", "The height, h m, of a ball t seconds after being thrown is h = 1.5 + 14t − 4.9t².", -4.9, 14, 1.5, "m", "time"),
-         ("G-QUA-3", "A farmer has 120 m of fencing to make a rectangular pen against a wall. If the side perpendicular to the wall is x m, the area is A = x(120 − 2x).", -2, 120, 0, "m²", "width")]
-for qid, intro, a, b, c, u, what in QUADS:
+QUADS = [("G-QUA-1", "A company’s weekly profit, £P, from selling items at £x each is modelled by P = −20x² + 1 400x − 15 000.", -20, 1400, -15000, "£", "price", "the company breaks even (makes no profit) at these two prices, and makes a loss outside them"),
+         ("G-QUA-2", "The height, h m, of a ball t seconds after being thrown is h = 1.5 + 14t − 4.9t².", -4.9, 14, 1.5, "m", "time", "the ball lands after about 2.96 s; the negative value is before the throw, so it has no meaning here"),
+         ("G-QUA-3", "A farmer has 120 m of fencing to make a rectangular pen against a wall. If the side perpendicular to the wall is x m, the area is A = x(120 − 2x).", -2, 120, 0, "m²", "width", "at x = 0 or x = 60 one side of the pen has no length, so there is no area")]
+for qid, intro, a, b, c, u, what, meaning in QUADS:
     xv = -b / (2 * a)
     yv = a * xv ** 2 + b * xv + c
     disc = b * b - 4 * a * c
     roots = sorted(((-b - math.sqrt(disc)) / (2 * a), (-b + math.sqrt(disc)) / (2 * a)))
     add(Q(qid, "graphs-functions", title="Quadratic models", intro=intro, parts=[
-        P(f"Find the {what} that gives the maximum value, and the maximum value.", 3, [f"M1: x = −b ÷ 2a or completes the square or uses a graph", f"A1: {what} = {xv:.4g}", f"A1: maximum = {yv:,.4g} {u}"], d=3),
-        P("Find the values where the model equals zero, and interpret one in context.", 2, [f"B1: {roots[0]:.3g} and {roots[1]:.3g}", "E1: correct interpretation, e.g. break-even price / time the ball lands / no area"], d=3),
+        P(f"Find the {what} that gives the maximum value, and the maximum value.", 3, [f"M1: x = −b ÷ 2a or completes the square or uses a graph", f"A1: {what} = {xv:.4g}", f"A1: maximum = {qty(f'{yv:,.4g}', u)}"], d=3),
+        P("Find the values where the model equals zero, and interpret one in context.", 2, [f"B1: {roots[0] + 0.0:.3g} and {roots[1]:.3g}", f"E1: correct interpretation, e.g. {meaning}"], d=3),
     ]))
 
 # =========================================================================== 2C.2 gradients and rates of change
@@ -325,7 +347,7 @@ TANS = [("G-TAN-1", "A graph shows the number of people, N, infected in an outbr
 for qid, intro, (xa, ya), (xb, yb), u, t0 in TANS:
     g = (yb - ya) / (xb - xa)
     add(Q(qid, "gradients-rates", title="Rates of change from a tangent", intro=intro, parts=[
-        P(f"Estimate the rate of change at t = {t0}.", 2, [f"M1: ({yb:,} − {ya:,}) ÷ ({xb} − {xa})", f"A1: {g:.4g} {u}"], d=2),
+        P(f"Estimate the rate of change at t = {t0}.", 2, [f"M1: ({yb:,} − {ya:,}) ÷ ({xb} − {xa})", f"A1: {qty(f'{g:.4g}'.replace('-', '−'), u) if u != '£ per year' else f'£{g:.4g} per year'}"], d=2),
         P("Explain why this is only an estimate.", 1, ["E1: the tangent is drawn by eye, so its gradient is approximate"], d=1),
         P(f"Explain the difference between this value and the average rate of change over the whole period.", 1, ["E1: the tangent gives the instantaneous rate at one moment; the average rate is the gradient of the chord between the end points"], d=2),
     ]))

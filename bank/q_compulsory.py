@@ -15,6 +15,11 @@ def r2(x, dp=2):
     return f"{x:,.{dp}f}"
 
 
+def qty(s, unit):
+    """a formatted number with its unit: £46.70 but 12.0 GB"""
+    return f"£{s}" if unit == "£" else f"{s} {unit}"
+
+
 QUESTIONS = []
 add = QUESTIONS.append
 
@@ -128,36 +133,42 @@ def interp(pts, target):
 
 for qid, intro, unit, pts in CFS:
     n = pts[-1][1]
+    dp = 2 if unit == "£" else 1
     med, q1, q3 = interp(pts, n / 2), interp(pts, n / 4), interp(pts, 3 * n / 4)
     rows = [[f"≤ {x}", str(c)] for x, c in pts[1:]]
     add(Q(qid, "data-representation", title="Cumulative frequency", intro=intro, figs=[T([f"Upper class boundary ({unit})", "Cumulative frequency"], rows)], parts=[
-        P(f"Use linear interpolation to estimate the median.", 2, [f"M1: finds the {n / 2:g}th value in the class containing it and interpolates", f"A1: {med:.1f} {unit} (accept ±0.5)"], d=2),
+        P(f"Use linear interpolation to estimate the median.", 2, [f"M1: finds the {n / 2:g}th value in the class containing it and interpolates", f"A1: {qty(f'{med:.{dp}f}', unit)} (accept ±0.5)"], d=2),
         P("Estimate the interquartile range.", 3,
-          [f"M1: estimates the lower quartile ({n / 4:g}th value) or upper quartile ({3 * n / 4:g}th value)", f"A1: LQ ≈ {q1:.1f} and UQ ≈ {q3:.1f}", f"A1: IQR ≈ {q3 - q1:.1f} {unit} (follow through their quartiles)"], d=3),
+          [f"M1: estimates the lower quartile ({n / 4:g}th value) or upper quartile ({3 * n / 4:g}th value)", f"A1: LQ ≈ {q1:.1f} and UQ ≈ {q3:.1f}", f"A1: IQR ≈ {qty(f'{q3 - q1:.{dp}f}', unit)} (follow through their quartiles)"], d=3),
         P("Explain why your answers are only estimates.", 1, ["E1: the raw data are not known – interpolation assumes the values are spread evenly within each class"], d=1),
     ]))
 
 MISLEAD = [
     ("R-MIS-1", "A newspaper shows a bar chart of the number of burglaries in a town in two years. The vertical axis starts at 900. The bar for 2023 (950) looks half the height of the bar for 2024 (1000).",
-     "the axis does not start at zero, so the increase of 50 (about 5%) looks like a doubling", "the chart gives no information about population change / no other years for context"),
+     "the axis does not start at zero, so the increase of 50 (about 5%) looks like a doubling", "the chart gives no information about population change / no other years for context",
+     "start the vertical axis at zero / show several years"),
     ("R-MIS-2", "An energy company’s advert shows its prices using pictures of light bulbs. Its price is shown by a bulb twice as tall and twice as wide as a rival’s bulb.",
-     "the area of the bulb is four times as big, so the difference looks much larger than ×2", "there is no scale or units on the picture"),
+     "the area of the bulb is four times as big, so the difference looks much larger than ×2", "there is no scale or units on the picture",
+     "use bars (or bulbs) of equal width whose heights are in proportion to the prices / label the prices"),
     ("R-MIS-3", "A pie chart in a report shows the share of a council’s spending. The segments add up to 112%.",
-     "the percentages add to more than 100%, so the chart cannot be accurate (categories overlap or there are errors)", "segment sizes cannot be compared fairly when the total is wrong"),
+     "the percentages add to more than 100%, so the chart cannot be accurate (categories overlap or there are errors)", "segment sizes cannot be compared fairly when the total is wrong",
+     "correct the figures so that the segments add up to 100% / if the categories overlap, use a bar chart instead"),
     ("R-MIS-4", "A line graph of a company’s share price over 5 years has unequal intervals on the time axis: 2019, 2020, 2023, 2024.",
-     "the time intervals are unequal, so the gradient (rate of change) is distorted", "a missing period hides what happened between 2020 and 2023"),
+     "the time intervals are unequal, so the gradient (rate of change) is distorted", "a missing period hides what happened between 2020 and 2023",
+     "use equal intervals for each year on the time axis / include the missing years"),
     ("R-MIS-5", "A website shows a 3D pie chart of phone brand market shares, tilted so the front segment is closest to the viewer.",
-     "the 3D tilt makes the front segments look larger than their true share", "no percentages or totals are given, so the shares cannot be read accurately"),
+     "the 3D tilt makes the front segments look larger than their true share", "no percentages or totals are given, so the shares cannot be read accurately",
+     "use a flat (2D) pie chart or a bar chart / label each segment with its percentage"),
 ]
-for qid, intro, c1, c2 in MISLEAD:
+for qid, intro, c1, c2, fix in MISLEAD:
     add(Q(qid, "data-representation", title="Misleading diagrams", intro=intro, parts=[
         P("Give two reasons why this diagram could be misleading.", 2, [f"B1: {c1}", f"B1: {c2}"], d=1),
-        P("Suggest how the diagram could be improved.", 1, ["B1: a correct improvement addressing one of the issues, e.g. start the axis at zero / use equal scales / use a simple 2D chart with values labelled"], d=1),
+        P("Suggest how the diagram could be improved.", 1, [f"B1: a correct improvement addressing one of the issues, e.g. {fix}"], d=1),
     ]))
 
 # =========================================================================== 1.3 averages and spread
 GROUPED = [
-    ("A-GRP-1", "The table shows the number of hours, h, that 50 students spent on homework last week.", "h", [(0, 5, 8), (5, 10, 17), (10, 15, 14), (15, 20, 8), (20, 30, 3)], "hours"),
+    ("A-GRP-1", "The table shows the number of hours, h, that 50 students spent on homework last week.", "h", [(0, 5, 8), (5, 10, 19), (10, 15, 12), (15, 20, 8), (20, 30, 3)], "hours"),
     ("A-GRP-2", "The table shows the amounts, £x, that 80 customers spent at a garden centre.", "x", [(0, 20, 14), (20, 40, 25), (40, 60, 22), (60, 100, 15), (100, 200, 4)], "£"),
     ("A-GRP-3", "The table shows the lengths, l cm, of 60 fish caught in a lake.", "l", [(10, 15, 6), (15, 20, 15), (20, 25, 21), (25, 30, 12), (30, 40, 6)], "cm"),
     ("A-GRP-4", "The table shows the times, t seconds, that 40 runners took to complete a 400 m race.", "t", [(50, 60, 4), (60, 70, 11), (70, 80, 15), (80, 90, 7), (90, 120, 3)], "seconds"),
@@ -175,26 +186,26 @@ for qid, intro, v, cls, unit in GROUPED:
             medc = (a, b)
     rows = [[f"{a} ≤ {v} < {b}", str(f)] for a, b, f in cls]
     add(Q(qid, "data-summary", title="Estimating the mean", intro=intro, figs=[T(["Class", "Frequency"], rows)], parts=[
-        P("Work out an estimate of the mean.", 3, ["M1: uses midpoints of the classes", f"M1: Σfx ÷ Σf = {sfx:g} ÷ {n}", f"A1: {mean:.2f} {unit} (accept {mean:.1f})"], d=2),
+        P("Work out an estimate of the mean.", 3, ["M1: uses midpoints of the classes", f"M1: Σfx ÷ Σf = {sfx:g} ÷ {n}", f"A1: {qty(f'{mean:.2f}', unit)} (accept {mean + 1e-9:.1f})"], d=2),
         P("Write down the class that contains the median.", 1, [f"B1: {medc[0]} ≤ {v} < {medc[1]}"], d=1),
         P("Explain why your answer to the first part is an estimate.", 1, ["E1: the exact values are not known; the midpoint is used to represent every value in a class"], d=1),
     ]))
 
 COMPARE = [
-    ("A-CMP-1", "A teacher compares the test marks of two classes.", "Class A", "Class B", (54, 12), (61, 25), "marks"),
-    ("A-CMP-2", "A delivery firm compares the delivery times, in hours, of two couriers.", "Courier P", "Courier Q", (26, 9), (22, 18), "hours"),
-    ("A-CMP-3", "A farmer compares the yields, in kg per tree, of two varieties of plum tree.", "Variety 1", "Variety 2", (38, 6), (34, 15), "kg"),
-    ("A-CMP-4", "A gym compares the resting heart rates, in beats per minute, of members who swim and members who run.", "Swimmers", "Runners", (64, 11), (58, 8), "bpm"),
-    ("A-CMP-5", "A council compares the waiting times, in days, for repairs in two areas.", "North", "South", (12, 7), (9, 13), "days"),
+    ("A-CMP-1", "A teacher compares the test marks of two classes.", "Class A", "Class B", (54, 12), (61, 25), "marks", "marks"),
+    ("A-CMP-2", "A delivery firm compares the delivery times, in hours, of two couriers.", "Courier P", "Courier Q", (26, 9), (22, 18), "hours", "delivery times"),
+    ("A-CMP-3", "A farmer compares the yields, in kg per tree, of two varieties of plum tree.", "Variety 1", "Variety 2", (38, 6), (34, 15), "kg", "yields"),
+    ("A-CMP-4", "A gym compares the resting heart rates, in beats per minute, of members who swim and members who run.", "swimmers", "runners", (64, 11), (58, 8), "bpm", "resting heart rates"),
+    ("A-CMP-5", "A council compares the waiting times, in days, for repairs in two areas.", "the North", "the South", (12, 7), (9, 13), "days", "waiting times"),
 ]
-for qid, intro, g1, g2, (m1, i1), (m2, i2), unit in COMPARE:
+for qid, intro, g1, g2, (m1, i1), (m2, i2), unit, what in COMPARE:
     hi = g1 if m1 > m2 else g2
     cons = g1 if i1 < i2 else g2
     add(Q(qid, "data-summary", title="Comparing distributions", intro=intro,
           figs=[T(["", "Median", "Interquartile range"], [[g1, f"{m1} {unit}", f"{i1} {unit}"], [g2, f"{m2} {unit}", f"{i2} {unit}"]])], parts=[
-        P(f"Make two comparisons between the {unit} of {g1} and {g2}.", 4,
-          [f"B1: {hi} has the higher median", f"B1: in context – e.g. on average {hi} has higher {unit} ({max(m1, m2)} against {min(m1, m2)})",
-           f"B1: {cons} has the smaller interquartile range", f"B1: in context – {cons} is more consistent / its {unit} vary less"], d=2),
+        P(f"Make two comparisons between the {what} for {g1} and {g2}.", 4,
+          [f"B1: the median for {hi} is higher", f"B1: in context – e.g. on average the {what} for {hi} are higher ({max(m1, m2)} {unit} against {min(m1, m2)} {unit})",
+           f"B1: the interquartile range for {cons} is smaller", f"B1: in context – the {what} for {cons} are more consistent / vary less"], d=2),
         P("Give one reason why the median and interquartile range may be better measures to use here than the mean and range.", 1,
           ["E1: they are not affected by extreme values / outliers"], d=2),
     ]))
@@ -218,17 +229,17 @@ for qid, intro, q1, q3, x, cur, what in OUTL:
     ]))
 
 SDS = [
-    ("A-SD-1", "A machine fills bags of flour. For a sample of 12 bags, Σx = 12 072 g and Σx² = 12 145 296.", 12, 12072, 12145296, "g"),
-    ("A-SD-2", "The numbers of goals scored in 10 matches give Σx = 28 and Σx² = 104.", 10, 28, 104, "goals"),
-    ("A-SD-3", "The prices of 8 second-hand bikes give Σx = 1 760 and Σx² = 418 400 (in £).", 8, 1760, 418400, "£"),
+    ("A-SD-1", "A machine fills bags of flour. For a sample of 12 bags, Σx = 12 072 g and Σx² = 12 145 296.", 12, 12072, 12145296, "g", "masses of the bags"),
+    ("A-SD-2", "The numbers of goals scored in 10 matches give Σx = 28 and Σx² = 104.", 10, 28, 104, "goals", "numbers of goals"),
+    ("A-SD-3", "The prices of 8 second-hand bikes give Σx = 1 760 and Σx² = 418 400 (in £).", 8, 1760, 418400, "£", "prices"),
 ]
-for qid, intro, n, sx, sxx, unit in SDS:
+for qid, intro, n, sx, sxx, unit, what in SDS:
     mean = sx / n
     sd = math.sqrt(sxx / n - mean ** 2)
     add(Q(qid, "data-summary", title="Mean and standard deviation", intro=intro, parts=[
         P("Work out the mean and the standard deviation. Use the formula σ = √(Σx²/n − x̄²).", 3,
-          [f"B1: mean = {sx} ÷ {n} = {mean:.2f} {unit}", f"M1: √({sxx} ÷ {n} − {mean:.2f}²)", f"A1: σ = {sd:.2f} {unit} (accept 3 s.f.)"], d=3),
-        P("Explain what the standard deviation tells you in this context.", 1, [f"E1: the typical distance of the values from the mean – a measure of how consistent the {unit if unit != '£' else 'prices'} are"], d=2),
+          [f"B1: mean = {sx} ÷ {n} = {qty(f'{mean:.2f}', unit)}", f"M1: √({sxx} ÷ {n} − {mean:.2f}²)", f"A1: σ = {qty(f'{sd:.2f}', unit)} (accept 3 s.f.)"], d=3),
+        P("Explain what the standard deviation tells you in this context.", 1, [f"E1: the typical distance of the values from the mean – a measure of how consistent the {what} are"], d=2),
     ]))
 
 # =========================================================================== 2.1 percentages, interest and borrowing
@@ -396,7 +407,7 @@ for qid, intro, gbp_, rate, com, sym, back in FX:
     else:
         got = gbp_ * (1 - com / 100) * rate
         ms1 = [f"M1: {gbp_:,} × {1 - com / 100:g} (commission removed)", f"A1: {sym}{got:,.2f}"]
-    sell = rate * 1.06
+    sell = round(rate * 1.06, 3)            # the rate printed in the question
     add(Q(qid, "inflation-exchange", title="Exchange rates", intro=intro, parts=[
         P("How much foreign currency does the customer receive?", 2, ms1, d=1),
         P(f"On returning, they change {sym}{back:,} back into pounds. The bureau now buys at {sym}{sell:.3f} per £1 with no commission. How many pounds do they get?", 2,
@@ -463,8 +474,8 @@ for qid, intro, a, b, h, price in BOUNDS:
     lb = (a - h) * (b - h)
     add(Q(qid, "estimation", title="Upper and lower bounds", intro=intro, parts=[
         P("Work out the upper and lower bounds of the area.", 3, [f"B1: bounds of the lengths {a - h:g} and {a + h:g}, {b - h:g} and {b + h:g}", f"M1: upper × upper or lower × lower",
-                                                                  f"A1: upper {ub:.4g} m², lower {lb:.4g} m²"], d=2),
-        P("Work out the maximum possible cost of covering the area.", 1, [f"B1: {ub:.4g} × {price} = {gbp(ub * price)} (follow through their upper bound)"], d=2),
+                                                                  f"A1: upper {ub:.6g} m², lower {lb:.6g} m²"], d=2),
+        P("Work out the maximum possible cost of covering the area.", 1, [f"B1: {ub:.6g} × {price:g} = {gbp(ub * price)} (follow through their upper bound)"], d=2),
     ]))
 
 SPEEDS = [("E-SPD-1", "A runner covers 400 m, measured to the nearest metre, in 52.3 s, measured to the nearest 0.1 s.", 400, 0.5, 52.3, 0.05, "m/s"),
@@ -479,13 +490,13 @@ for qid, intro, d, hd, t, ht, u in SPEEDS:
 # =========================================================================== 3.2 critical analysis
 CLAIMS = [
     ("C-CLM-1", "A headline says: “Eating bacon every day raises your risk of bowel cancer by 18%.” The lifetime risk of bowel cancer is about 6 in 100.",
-     6, 18, "people", "bowel cancer"),
+     6, 18, "people", 100),
     ("C-CLM-2", "A report says: “Using a phone while driving makes a crash 4 times as likely.” For a typical driver the chance of a crash on a given journey is about 1 in 50 000.",
      None, None, None, None),
-    ("C-CLM-3", "An advert says: “Our toothpaste reduces tooth decay by 25%.” In a year, about 8 in 100 adults develop a new cavity.", 8, 25, "adults", "a new cavity"),
-    ("C-CLM-4", "A newspaper says: “Taking the drug doubles the risk of a blood clot.” The usual risk of a blood clot is 2 in 10 000 per year.", 2 / 100, 100, "people", "a blood clot"),
+    ("C-CLM-3", "An advert says: “Our toothpaste reduces tooth decay by 25%.” In a year, about 8 in 100 adults develop a new cavity.", 8, -25, "adults", 100),
+    ("C-CLM-4", "A newspaper says: “Taking the drug doubles the risk of a blood clot.” The usual risk of a blood clot is 2 in 10 000 per year.", 2, 100, "people", "10 000"),
 ]
-for qid, intro, base, rel, who, what in CLAIMS:
+for qid, intro, base, rel, who, per in CLAIMS:
     if base is None:
         add(Q(qid, "critical-analysis", title="Interpreting risk", intro=intro, parts=[
             P("Work out the risk of a crash on a journey for a driver using a phone, and explain what “4 times as likely” means in absolute terms.", 3,
@@ -495,9 +506,10 @@ for qid, intro, base, rel, who, what in CLAIMS:
         continue
     new = base * (1 + rel / 100)
     add(Q(qid, "critical-analysis", title="Relative and absolute risk", intro=intro, parts=[
-        P(f"Work out the new risk per 100 {who}.", 2, [f"M1: {base:g} × {1 + rel / 100:g}", f"A1: {new:.4g} in 100"], d=2),
+        P(f"Work out the new risk per {per} {who}.", 2, [f"M1: {base:g} × {1 + rel / 100:g}", f"A1: {new:.4g} in {per}"], d=2),
         P("Explain why the headline may be misleading.", 2,
-          [f"E1: it gives a relative risk; the increase in absolute risk is only {new - base:.3g} in 100", "E1: without the base rate, readers may think the risk itself is 18% (or the given percentage)"], d=2),
+          [f"E1: it gives only the relative change; the {'increase' if rel > 0 else 'reduction'} in absolute risk is only {abs(new - base):.3g} in {per}",
+           "E1: without the base rate, readers cannot tell how big the risk is" + (f" – they may think the risk itself {'is' if rel > 0 else 'falls by'} {abs(rel)}{'%' if rel > 0 else ' percentage points'}" if rel != 100 else " – doubling a very small risk still leaves a very small risk")], d=2),
     ]))
 
 SHEETS = [

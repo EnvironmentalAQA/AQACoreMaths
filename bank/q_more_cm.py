@@ -200,8 +200,8 @@ add(Q("X-GR-1", "gradients-rates", title="Filling a tank", intro=
       "Water flows into a tank. The volume after $t$ minutes is shown by these readings:\n\n"
       "$t$ = 0, 2, 4, 6, 8 minutes; volume = 0, 30, 80, 150, 240 litres.", parts=[
     P("Find the average rate of flow over the 8 minutes.", 2, ["M1: $\\frac{240 - 0}{8 - 0}$", "A1: 30 litres per minute"], d=1),
-    P("A tangent drawn to the curve at $t = 4$ passes through (2, 40) and (6, 120). Estimate the rate of flow at $t = 4$ minutes.", 2,
-      ["M1: $\\frac{120 - 40}{6 - 2}$", "A1: 20 litres per minute"], d=2),
+    P("A tangent drawn to the curve at $t = 6$ passes through (4, 70) and (8, 230). Estimate the rate of flow at $t = 6$ minutes.", 2,
+      ["M1: $\\frac{230 - 70}{8 - 4}$", "A1: 40 litres per minute"], d=2),
     P("Explain what the shape of the graph tells you about the rate of flow.", 1,
       ["E1: the graph gets steeper, so the rate of flow is increasing over time"], d=2),
 ]))

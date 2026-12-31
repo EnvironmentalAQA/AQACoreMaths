@@ -208,15 +208,17 @@ MCQS = [
 ]
 
 EQUATIONS = [
-    ("On the formulae sheet", "AQA gives these in the exam – know when to use each one.", [
-        (r"Compound interest", r"$A=P\left(1+\frac{r}{100}\right)^n$", "2.1"),
+    ("On the formulae sheet", "AQA gives only these in the exam – know when to use each one.", [
         (r"AER", r"$\left(1+\frac{i}{n}\right)^n-1$ with $i$ the nominal rate as a decimal", "2.1"),
+        (r"APR", r"$C=\sum\frac{A_k}{(1+i)^{t_k}}$: loan $C$, repayment $A_k$ made after $t_k$ years, $i$ the APR as a decimal", "2.1"),
+        (r"Volume and surface area", r"Cone $\frac{1}{3}\pi r^2h$ and $\pi rl+\pi r^2$; sphere $\frac{4}{3}\pi r^3$ and $4\pi r^2$; pyramid $\frac{1}{3}\times\text{base}\times h$", "3.1"),
+    ]),
+    ("Learn by heart", "Not on the sheet but needed again and again.", [
+        (r"Compound interest", r"$A=P\left(1+\frac{r}{100}\right)^n$", "2.1"),
         (r"Standard deviation", r"$\sigma=\sqrt{\frac{\sum x^2}{n}-\bar{x}^2}=\sqrt{\frac{\sum fx^2}{\sum f}-\bar{x}^2}$", "1.3"),
         (r"Confidence interval", r"$\bar{x}\pm z\frac{\sigma}{\sqrt{n}}$", "2A"),
         (r"Regression line", r"$y=a+bx$, $b=\frac{S_{xy}}{S_{xx}}$, $a=\bar{y}-b\bar{x}$", "2A"),
         (r"Trapezium rule", r"$\int_a^b y\,dx\approx\frac{h}{2}\left[y_0+y_n+2(y_1+\dots+y_{n-1})\right]$, $h=\frac{b-a}{n}$", "2C"),
-    ]),
-    ("Learn by heart", "Not on the sheet but needed again and again.", [
         (r"Percentage change", r"$\frac{\text{new}-\text{old}}{\text{old}}\times100$; reverse: original = new ÷ multiplier", "2.1"),
         (r"Simple interest", r"$I=\frac{Prn}{100}$", "2.1"),
         (r"Stratified sample", r"$\frac{\text{group}}{\text{population}}\times n$", "1.1"),

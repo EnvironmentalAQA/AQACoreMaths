@@ -131,8 +131,8 @@ DEEP = [
          blocks=[
              ("fig", NORM, "IQ-style scores with μ = 100, σ = 15. About 68% lie within one standard deviation of the mean; the red tail is P(X > 120)."),
              ("steps", [
-                 ("Standardise", "\\(z = \\frac{x - \\mu}{\\sigma} = \\frac{120 - 100}{15} = 1.33\\)."),
-                 ("Use the calculator or table", "P(Z > 1.33) = 1 − P(Z < 1.33) = 1 − 0.9088 = 0.0912."),
+                 ("Standardise", "\\(z = \\frac{x - \\mu}{\\sigma} = \\frac{120 - 100}{15} = 1.333\\)."),
+                 ("Use the calculator or table", "P(Z > 1.333) = 1 − P(Z < 1.333) = 1 − 0.9088 = 0.0912 (tables with z = 1.33 give 0.0918)."),
                  ("Interpret", "About 9% of people score above 120."),
                  ("Check it is reasonable", "Is the data roughly symmetric and bell-shaped? Values beyond 3σ should be very rare."),
              ]),
