@@ -71,7 +71,7 @@ NOTES = [
       keys=[(r"Compound interest", r"$A = P(1 + r)^n$"), (r"AER", r"$(1 + \frac{i}{n})^n - 1$"),
             (r"Depreciation", r"$V = V_0 (1 - r)^n$")],
       mistakes=[r"Using simple interest when interest is added to the balance each year.",
-                r"Finding a reverse percentage by taking the percentage off the new value (84 × 1.3).",
+                r"Finding a reverse percentage by applying the percentage to the new value (84 × 1.3) instead of dividing by the multiplier.",
                 r"Rounding the multiplier or intermediate balances to 2 d.p. before the end."],
       examples=[(r"£2 500 is invested at 4% compound interest for 3 years. Find the final value.",
                  [r"Multiplier $= 1.04$ (B1).", r"$2500 \times 1.04^3$ (M1).", r"$= £2\,812.16$ (A1)."])]),

@@ -61,7 +61,7 @@ NOTES = [
         r"**Depreciation** is compound decrease: $V = V_0 (1 - \frac{r}{100})^n$; cars typically lose the most value in the first year.",
         r"**Student loans** (Plan 5 in England): repayments are 9% of income above a threshold, interest is linked to RPI, and any balance is written off after 40 years – many graduates never repay in full, so it behaves more like a graduate tax."],
       (r"A credit card charges 1.9% per month. Find the APR.",
-       [r"Multiplier for a year $= 1.019^{12} = 1.2539$ (4 s.f.).", r"$\text{APR} = 25.4\%$ (3 s.f.).",
+       [r"Multiplier for a year $= 1.019^{12} = 1.2534$ (4 d.p.).", r"$\text{APR} = 25.3\%$ (3 s.f.).",
         r"Comment: this is higher than $12 \times 1.9 = 22.8\%$ because interest is charged on interest."]),
       keys=[(r"AER", r"Annual equivalent rate: the effective yearly interest on savings once compounding is included"), (r"Percentage point", r"An absolute difference between two percentages")]),
     D("tax-income", [
